@@ -1,0 +1,21 @@
+{
+  "name": "quickseat-concurrency-fix",
+  "version": "1.0.0",
+  "description": "QuickSeat booking API with concurrency-safe booking flow",
+  "main": "src/server.js",
+  "scripts": {
+    "dev": "node src/server.js",
+    "start": "node src/server.js",
+    "prisma:generate": "prisma generate",
+    "prisma:migrate": "prisma migrate dev --name add-booking-unique-constraint"
+  },
+  "dependencies": {
+    "@prisma/client": "^5.22.0",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "express-rate-limit": "^7.4.1"
+  },
+  "devDependencies": {
+    "prisma": "^5.22.0"
+  }
+}

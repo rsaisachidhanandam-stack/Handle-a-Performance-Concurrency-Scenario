@@ -1,0 +1,40 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id       Int       @id @default(autoincrement())
+  email    String    @unique
+  bookings Booking[]
+}
+
+model Show {
+  id       Int       @id @default(autoincrement())
+  title    String
+  bookings Booking[]
+}
+
+model Seat {
+  id       Int       @id @default(autoincrement())
+  number   String
+  bookings Booking[]
+}
+
+model Booking {
+  id        Int      @id @default(autoincrement())
+  userId    Int
+  seatId    Int
+  showId    Int
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id])
+  seat Seat @relation(fields: [seatId], references: [id])
+  show Show @relation(fields: [showId], references: [id])
+
+  @@unique([seatId, showId])
+}
